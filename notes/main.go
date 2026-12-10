@@ -1,4 +1,4 @@
-package main
+package notes
 
 import (
 	"encoding/json"
@@ -56,15 +56,11 @@ func setupHandler(w http.ResponseWriter, r *http.Request) {
 	fmt.Fprintln(w, "setup page")
 }
 
-func main() {
-	http.HandleFunc("/", homeHandler)
-	http.HandleFunc("/user", userHandler)
-	http.HandleFunc("/setup", setupHandler)
+func Handler() http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /{$}", homeHandler)
+	mux.HandleFunc("POST /user", userHandler)
+	mux.HandleFunc("/setup", setupHandler)
 
-	fmt.Println("Server running on :8080")
-
-	err := http.ListenAndServe(":8080", nil)
-	if err != nil {
-		fmt.Println("Error starting server:", err)
-	}
+	return mux
 }

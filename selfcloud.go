@@ -1,7 +1,23 @@
 package main
 
-import "fmt"
+import (
+	"fmt"
+	"net/http"
+
+	"whzmsa.me/selfcloud/notes"
+)
 
 func main() {
-	fmt.Println("Hello World!")
+	mux := http.NewServeMux()
+
+	mux.Handle("/notes/", http.StripPrefix("/notes", notes.Handler()))
+
+	// later root routes here e.g.
+	// mux.HandleFunc("GET /{s}", ...)
+
+	fmt.Println("selfcloud running on :8080")
+
+	if err := http.ListenAndServe(":8080", mux); err != nil {
+		fmt.Println("Error starting server:", err)
+	}
 }
